@@ -1,0 +1,65 @@
+[package]
+name = "home-ai"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[workspace]
+members = [
+    "crates/audio",
+    "crates/cues",
+    "crates/evals",
+    "crates/exploration",
+    "crates/face",
+    "crates/harness",
+    "crates/llm",
+    "crates/memory",
+    "crates/proactive",
+    "crates/proto",
+    "crates/rooms",
+    "crates/satellite",
+    "crates/speaker",
+    "crates/stt",
+    "crates/telemetry",
+    "crates/tts",
+    "crates/trainer",
+    "crates/turn",
+    "crates/ui",
+]
+resolver = "2"
+
+[dependencies]
+anyhow = "1"
+clap = { version = "4", features = ["derive"] }
+futures-util = "0.3"
+home-ai-llm = { path = "crates/llm" }
+home-audio = { path = "crates/audio" }
+home-cues = { path = "crates/cues" }
+home-evals = { path = "crates/evals" }
+home-exploration = { path = "crates/exploration" }
+home-trainer = { path = "crates/trainer" }
+home-face = { path = "crates/face" }
+home-harness = { path = "crates/harness" }
+home-memory = { path = "crates/memory" }
+home-proactive = { path = "crates/proactive" }
+home-proto = { path = "crates/proto" }
+home-rooms = { path = "crates/rooms" }
+home-speaker = { path = "crates/speaker" }
+home-stt = { path = "crates/stt" }
+home-telemetry = { path = "crates/telemetry" }
+home-tts = { path = "crates/tts" }
+home-turn = { path = "crates/turn" }
+hound = "3.5"
+reqwest = { version = "0.12", default-features = false, features = ["json", "rustls-tls"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tempfile = "3"
+tokio = { version = "1", features = ["macros", "net", "rt-multi-thread", "signal", "sync", "time"] }
+tokio-util = { version = "0.7", features = ["rt"] }
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+url = "2"
+uuid = { version = "1", features = ["v4"] }
+
+[target.'cfg(windows)'.dependencies]
+windows-sys = { version = "0.61", features = ["Win32_Foundation", "Win32_Security", "Win32_Security_Authorization", "Win32_Security_Isolation", "Win32_Storage_FileSystem", "Win32_System_JobObjects", "Win32_System_Pipes", "Win32_System_Threading"] }

@@ -1,0 +1,16 @@
+[package]
+name = "home-turn"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+ort = { version = "=2.0.0-rc.15", default-features = false, features = ["std", "api-17"] }
+# Share the ONNX Runtime linked by the existing speech engines.
+ort-sys = { version = "=2.0.0-rc.15", default-features = false, features = ["disable-linking"] }
+realfft = "3.5"
+sentencepiece-rs = "=0.2.2"
+sherpa-onnx = "=2.0.1"
+thiserror = "2"
+
+[dev-dependencies]
+hound = "3.5"

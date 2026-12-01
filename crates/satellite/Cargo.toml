@@ -1,0 +1,24 @@
+[package]
+name = "home-satellite"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[features]
+default = ["display"]
+display = ["dep:home-face"]
+
+[dependencies]
+anyhow = "1"
+clap = { version = "4", features = ["derive"] }
+home-audio = { path = "../audio" }
+home-cues = { path = "../cues" }
+home-face = { path = "../face", optional = true }
+home-proto = { path = "../proto" }
+home-rooms = { path = "../rooms" }
+home-turn = { path = "../turn" }
+hound = "3.5"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tokio = { version = "1", features = ["macros", "net", "rt", "signal", "sync", "time"] }
+tokio-util = { version = "0.7", features = ["rt"] }

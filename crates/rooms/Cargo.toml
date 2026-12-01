@@ -1,0 +1,25 @@
+[package]
+name = "home-rooms"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[dependencies]
+anyhow = "1"
+bytes = "1"
+home-proto = { path = "../proto" }
+opus-rs = "=0.1.42"
+rcgen = { version = "=0.14.10", default-features = false, features = ["ring"] }
+ring = "0.17"
+rustls = { version = "0.23", default-features = false, features = ["ring", "std"] }
+subtle = "2.6"
+tokio = { version = "1", features = ["io-util", "net", "time"] }
+tokio-rustls = { version = "0.26", default-features = false, features = ["ring"] }
+uuid = { version = "1", features = ["v4"] }
+
+[target.'cfg(any(windows, target_os = "linux"))'.dependencies]
+socket2 = { version = "0.6", features = ["all"] }
+
+[dev-dependencies]
+tempfile = "3"
+tokio = { version = "1", features = ["macros", "rt-multi-thread"] }

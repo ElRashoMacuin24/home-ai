@@ -1,0 +1,4 @@
+{
+  "id": "desktop",
+  "transport": { "kind": "local" }
+}

@@ -1,0 +1,12 @@
+{
+  "goal": "Identify this Windows computer's hostname, signed-in account, and OS version using hostname.exe, whoami.exe, and cmd.exe /d /c ver. Explain the observed results.",
+  "scope": "Read-only inventory of this local Windows computer.",
+  "machines": [{ "id": "desktop", "transport": { "kind": "local" } }],
+  "budget": { "tokens": 24000, "turns": 20, "workers": 2 },
+  "max_tokens": 1536,
+  "approved_prefixes": [
+    { "machine": "desktop", "argv_prefix": ["hostname.exe"] },
+    { "machine": "desktop", "argv_prefix": ["whoami.exe"] },
+    { "machine": "desktop", "argv_prefix": ["cmd.exe", "/d", "/c", "ver"] }
+  ]
+}

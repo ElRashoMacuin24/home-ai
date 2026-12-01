@@ -1,0 +1,12 @@
+{
+  "manifest_version": 3,
+  "name": "Home AI Local Health Capture",
+  "description": "Record timing and status for your local HTTP health page.",
+  "version": "1.0.0",
+  "minimum_chrome_version": "102",
+  "permissions": ["storage", "webRequest"],
+  "host_permissions": ["http://127.0.0.1/*"],
+  "background": { "service_worker": "worker.js" },
+  "action": { "default_popup": "popup.html" },
+  "incognito": "not_allowed"
+}

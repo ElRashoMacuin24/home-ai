@@ -1,0 +1,8 @@
+{
+  "id": "kali-local",
+  "transport": {
+    "kind": "wsl",
+    "distribution": "kali-linux",
+    "user": null
+  }
+}

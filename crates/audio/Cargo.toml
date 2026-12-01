@@ -1,0 +1,19 @@
+[package]
+name = "home-audio"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[dependencies]
+home-turn = { path = "../turn" }
+cpal = "0.18.2"
+ort = { version = "=2.0.0-rc.15", default-features = false, features = ["std", "api-17"] }
+# Resolve ONNX symbols from the same static runtime that sherpa-onnx links.
+ort-sys = { version = "=2.0.0-rc.15", default-features = false, features = ["disable-linking"] }
+rtrb = "0.4.1"
+rubato = { version = "0.16.2", default-features = false }
+serde = { version = "1", features = ["derive"] }
+sherpa-onnx = "=2.0.1"
+sonora = "=0.3.0"
+thiserror = "2"
+tokio = { version = "1", features = ["rt", "time"] }

@@ -1,0 +1,61 @@
+{
+  "interaction_log": ".local/turns.jsonl",
+  "exploration_store": ".local/exploration.redb",
+  "assistant_profile": "home",
+  "assistant_settings": ".local/assistant-settings.json",
+  "project_permissions_dir": ".local",
+  "assistant_models": [
+    {
+      "id": "inkling",
+      "label": "Inkling 2 Mini (AD-Q4_K)",
+      "endpoint": "http://127.0.0.1:8082",
+      "format": "server_template",
+      "weights": ".local/models/Inkling-2-Mini-Uncensored-AD-Q4_K.gguf",
+      "server": ".local/llama-b12600-cuda-13.5/llama-server.exe"
+    }
+  ],
+  "llm": {
+    "endpoint": "http://127.0.0.1:8080",
+    "model_label": "Qwen3-1.7B-Q8_0",
+    "prefix": "<|im_start|>system\nYou are a home voice assistant. Use short conversational sentences without lists, markup, or emoji.<|im_end|>\n<|im_start|>user\n",
+    "suffix": "<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "stop": ["<|im_end|>"],
+    "next_user": "<|im_end|>\n<|im_start|>user\n"
+  },
+  "voice": {
+    "stt_dir": ".local/models/stt-zipformer-en-general",
+    "stt_threads": 2,
+    "vad_model": ".local/models/silero-vad.onnx",
+    "vad_threshold": 0.5,
+    "end_silence_ms": 128,
+    "max_reply_tokens": 96,
+    "output_gain": 0.55,
+    "cues": {
+      "palette": "amber",
+      "volume": 0.16,
+      "quiet_hours": {"start": "22:00", "end": "07:00"}
+    },
+    "tts": {
+      "model_dir": ".local/models/vits-piper-en_US-ryan-low",
+      "model_file": "en_US-ryan-low.onnx",
+      "family": "piper",
+      "speaker_id": 0,
+      "threads": 4,
+      "speed": 1.0
+    }
+  },
+  "phase2": {
+    "deep_endpoint": "http://127.0.0.1:8081",
+    "deep_model_label": "Qwen3-30B-A3B-Q4_K_M",
+    "memory_path": ".local/memory.redb",
+    "reminders_path": ".local/reminders.redb",
+    "user": "local",
+    "wake_dir": ".local/models/turn",
+    "wake_phrase": "Hello Home",
+    "awake_seconds": 30,
+    "smart_turn_model": ".local/models/turn/smart-turn-v3.2-cpu.onnx",
+    "semantic_threshold": 0.5,
+    "pause_min_ms": 64,
+    "pause_max_ms": 384
+  }
+}

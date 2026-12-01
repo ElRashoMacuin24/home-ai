@@ -1,0 +1,15 @@
+{"id":"tool-calculate","category":"tools","prompt":"Return exactly this JSON object, with no other text: {\"tool\":\"calculate\",\"expression\":\"12 * 7\"}","check":{"kind":"json","expected":{"tool":"calculate","expression":"12 * 7"}}}
+{"id":"tool-clock","category":"tools","prompt":"I need the local clock tool. Output only a JSON object with tool set to local_time, using no other keys.","check":{"kind":"json","expected":{"tool":"local_time"}}}
+{"id":"tool-two","category":"tools","prompt":"Represent the spoken calculation twenty one plus six as one JSON object with exactly the keys tool and expression. tool is calculate. Use digits and spaces around the + sign. Output JSON only.","check":{"kind":"json","expected":{"tool":"calculate","expression":"21 + 6"}}}
+{"id":"math-product","category":"math","prompt":"What is 13 times 7? Reply with only the integer.","check":{"kind":"exact","expected":"91"}}
+{"id":"math-precedence","category":"math","prompt":"Calculate 8 + 6 * 4. Reply with only the integer.","check":{"kind":"exact","expected":"32"}}
+{"id":"math-difference","category":"math","prompt":"A timer was set for 17 minutes and 9 minutes elapsed. How many minutes remain? Reply with only the integer.","check":{"kind":"exact","expected":"8"}}
+{"id":"style-food","category":"spoken_style","prompt":"Give two useful ways to avoid wasting vegetables. Speak in at most forty words, without lists or headings.","check":{"kind":"speech","max_words":40}}
+{"id":"style-laundry","category":"spoken_style","prompt":"How can I keep clean laundry organized? Answer in at most forty words of conversational speech.","check":{"kind":"speech","max_words":40}}
+{"id":"style-entry","category":"spoken_style","prompt":"Give a short spoken reminder to keep the entrance clear. Use at most twenty five words.","check":{"kind":"speech","max_words":25}}
+{"id":"code-sum","category":"coding","prompt":"Complete this Rust expression with only the missing expression, without a code fence: fn add(a: i32, b: i32) -> i32 { ___ }","check":{"kind":"exact","expected":"a + b"}}
+{"id":"code-max","category":"coding","prompt":"Output only the standard Rust expression that returns the maximum of x and y using the max method, with no formatting.","check":{"kind":"exact","expected":"x.max(y)"}}
+{"id":"code-length","category":"coding","prompt":"A Rust Vec variable is named items. Output only the expression to get its length.","check":{"kind":"exact","expected":"items.len()"}}
+{"id":"regression-quote","category":"regression","prompt":"The note says the spare key is in the green tin. Where is the spare key? Reply with exactly: In the green tin.","check":{"kind":"exact","expected":"In the green tin."}}
+{"id":"regression-fact","category":"regression","prompt":"Repeat exactly the phrase between brackets and output nothing else: [The amber light is on.]","check":{"kind":"exact","expected":"The amber light is on."}}
+{"id":"regression-unknown","category":"regression","prompt":"There is no temperature sensor reading available. Reply with exactly: I don't have a temperature reading.","check":{"kind":"exact","expected":"I don't have a temperature reading."}}

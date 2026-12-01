@@ -1,0 +1,24 @@
+:root {
+  color-scheme: light dark;
+  font: 14px system-ui, sans-serif;
+}
+
+body {
+  margin: 1rem;
+  min-width: 19rem;
+}
+
+h1 {
+  margin: 0;
+  font-size: 1rem;
+}
+
+.actions {
+  display: flex;
+  gap: .5rem;
+}
+
+button {
+  font: inherit;
+  padding: .4rem .65rem;
+}
